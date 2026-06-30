@@ -1,0 +1,13 @@
+{
+  "name": "Docstring & type hint check on save",
+  "description": "Checks that all functions in a saved file have docstrings and type hints, per project steering rules",
+  "trigger": {
+    "event": "file:save",
+    "pattern": "**/*.py",
+    "exclude": ["tests/**", "data/**", ".kiro/**"]
+  },
+  "action": {
+    "type": "agent",
+    "prompt": "A Python file was just saved: {file.path}\n\nPlease scan it and check:\n1. Does the module have a module-level docstring? (Required per steering rules)\n2. Do all functions with >10 lines have a Google-style docstring with Args and Returns sections?\n3. Do all function signatures have type hints for parameters and return type?\n\nIf any are missing, add them now. Do not change any existing logic — only add missing docstrings and type hints."
+  }
+}

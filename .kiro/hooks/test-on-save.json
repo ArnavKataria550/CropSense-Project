@@ -1,0 +1,13 @@
+{
+  "name": "Auto-run tests on Python save",
+  "description": "Runs the relevant test file whenever a source .py file is saved in the project",
+  "trigger": {
+    "event": "file:save",
+    "pattern": "**/*.py",
+    "exclude": ["tests/**", "data/**", "model/train_*.py"]
+  },
+  "action": {
+    "type": "agent",
+    "prompt": "A Python file was just saved: {file.path}\n\nPlease:\n1. Identify which test file in tests/ corresponds to this module (e.g. utils/image.py → tests/test_image.py)\n2. Run: python -m pytest {corresponding_test_file} -v\n3. If tests fail, show the failure output and suggest what changed in {file.path} that might have caused it.\n4. If no test file exists yet for this module, remind the developer to create one per the testing rules in .kiro/steering/project.md"
+  }
+}

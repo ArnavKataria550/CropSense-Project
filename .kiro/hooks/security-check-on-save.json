@@ -1,0 +1,13 @@
+{
+  "name": "Security: detect hardcoded secrets on save",
+  "description": "Scans saved files for any hardcoded credentials or API keys and flags them immediately",
+  "trigger": {
+    "event": "file:save",
+    "pattern": "**/*.py",
+    "exclude": [".kiro/**", "tests/fixtures/**"]
+  },
+  "action": {
+    "type": "agent",
+    "prompt": "A Python file was just saved: {file.path}\n\nScan the file for any of the following security anti-patterns:\n- Hardcoded strings that look like API keys, passwords, or tokens (e.g. long hex/base64 strings, strings containing 'key', 'secret', 'password', 'token', 'private')\n- GEE service account JSON embedded as a string literal\n- Any os.environ.get() call that has a default value containing what looks like a real credential\n\nIf found:\n1. Show the line number and the problematic line (redact the actual secret value)\n2. Suggest the correct pattern: st.secrets['KEY'] or os.environ['KEY'] without defaults\n3. Add a TODO comment on that line\n\nIf clean, respond: '✅ No hardcoded secrets found in {file.path}'"
+  }
+}

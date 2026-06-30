@@ -1,0 +1,21 @@
+# CropSense dependencies
+# Requires Python 3.10+ (tested on 3.11). Do NOT use Python 3.9 — TensorFlow
+# crashes when loading the model off the main thread on macOS under 3.9.
+#
+# Versions below are the verified working set used to load the Keras 3 model
+# trained in Colab and run the Streamlit app end-to-end.
+
+tensorflow==2.21.0
+keras==3.15.0
+scikit-learn==1.9.0
+scikit-fuzzy==0.5.0
+scipy==1.17.1
+networkx==3.6.1
+earthengine-api==1.7.32
+streamlit==1.58.0
+opencv-python-headless==4.13.0.92
+numpy==2.4.6
+pandas==3.0.4
+plotly==6.8.0
+joblib==1.5.3
+requests==2.34.2

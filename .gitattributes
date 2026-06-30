@@ -1,0 +1,4 @@
+# Model artifacts are small (<100 MB) so Git LFS is not required.
+# Mark them binary so Git does not attempt line-ending conversion.
+*.h5  binary
+*.pkl binary
